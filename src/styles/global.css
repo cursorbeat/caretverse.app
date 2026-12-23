@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+/* Colors come from design/tokens.json and the logo in the CaretVerse app repository. */
+@theme {
+  --color-graphite: #0f121a;
+  --color-pane: #171b26;
+  --color-line: #2b3142;
+  --color-violet: #7c3aed;
+  --color-violet-soft: #a78bfa;
+  --color-cyan: #22d3ee;
+  --color-lilac: #c4b5fd;
+  --color-conflict: #f2b84b;
+  --color-conflict-fill: #342811;
+  --color-ink: #f5f3ff;
+  --color-muted: #aeb4c6;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-graphite);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-violet);
+    color: #fff;
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-color: var(--color-cyan);
+  }
+}
