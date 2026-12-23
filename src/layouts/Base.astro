@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import logo from '../assets/logo.svg?url';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+const isHome = Astro.url.pathname === '/';
+const legal = [
+  { label: 'Impressum', href: '/impressum/' },
+  { label: 'Privacy', href: '/privacy/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0f121a" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`The CaretVerse logo with the line "${site.tagline}"`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class="font-sans antialiased">
+    <div class="isolate mx-auto flex min-h-svh max-w-[76rem] flex-col overflow-x-clip px-4 sm:px-6">
+      <header class="py-5">
+        {
+          isHome ? (
+            <img src={logo} alt="CaretVerse" width="483" height="148" class="h-12 w-auto" />
+          ) : (
+            <a href="/" class="inline-block">
+              <img src={logo} alt="CaretVerse home" width="483" height="148" class="h-12 w-auto" />
+            </a>
+          )
+        }
+      </header>
+      <main class="flex grow flex-col">
+        <slot />
+      </main>
+      <footer class="mt-10 flex flex-wrap items-center justify-between gap-x-6 py-4 text-sm text-muted">
+        <p class="py-2">A <a class="link text-ink" href={site.hub}>CursorBeat</a> project</p>
+        <nav aria-label="Legal" class="-mx-2 flex">
+          {
+            legal.map(({ label, href }) => (
+              <a class="link p-2" href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

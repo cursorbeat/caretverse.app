@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Merge from '../components/Merge.astro';
+import { site } from '../data/site';
+
+// Keep "three-way" on one line.
+const [before, after] = site.description.split('three-way');
+---
+
+<Base title="CaretVerse: visual diff and merge for developers" description={`${site.tagline} ${site.description}`}>
+  <Merge>
+    <h1 class="text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.035em] text-balance sm:text-5xl xl:text-[3.5rem]">
+      {site.tagline}
+    </h1>
+    <p class="mx-auto mt-5 max-w-[34ch] text-lg leading-snug text-pretty text-muted">
+      {before}<span class="whitespace-nowrap">three-way</span>{after}
+    </p>
+  </Merge>
+  <p class="mx-auto mt-8 max-w-[58ch] text-center text-pretty text-muted">
+    <strong class="font-medium text-ink">In private development for macOS 27 and newer.</strong>
+    Comparing and merging files comes first. Folders and Git repositories are planned.
+  </p>
+</Base>
